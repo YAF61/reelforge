@@ -2,9 +2,9 @@
 
 **Turn conversations into captivating short-form videos.**
 
-ReelForge is a local, open-source Codex Skill that turns interview and podcast footage into vertical shorts. It transcribes speech, proposes question-and-answer clips, prepares a conservative speaker-aware crop, and renders only the clips you select and approve. Turkish interviews are the default; other languages can be selected.
+ReelForge is a local, open-source Agent Skill and AI-assisted video editing tool for Codex, Claude Code and Google Antigravity. It turns interview and podcast footage into vertical shorts: transcribes speech, proposes question-and-answer clips, prepares a conservative speaker-aware crop, and renders only the clips you select and approve. Turkish interviews are the default; other languages can be selected.
 
-[Türkçe README](README.tr.md) · [Codex Skill](SKILL.md) · [Changelog](CHANGELOG.md)
+[Türkçe README](README.tr.md) · [Agent Skill](SKILL.md) · [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -28,7 +28,11 @@ python3 -m venv .venv
 .venv/bin/python scripts/install_skill.py
 ```
 
-On Windows, use `py -3.11 -m venv .venv` and `.venv\Scripts\python` in the next two commands. The installer places the Skill in your personal `~/.agents/skills/reelforge` directory (or its Windows equivalent). Find **Skills → ReelForge** in the ChatGPT/Codex desktop sidebar. Restart the app if it has not refreshed.
+On Windows, use `py -3.11 -m venv .venv` and `.venv\Scripts\python` in the next two commands. The installer adds the same `SKILL.md` bundle to the personal skill directories for Codex (`~/.agents/skills/reelforge`), Claude Code (`~/.claude/skills/reelforge`) and Antigravity (`~/.gemini/config/skills/reelforge`). Use `--agent codex`, `--agent claude` or `--agent antigravity` to install for just one. Restart an existing agent session if it has not refreshed. The scripts also run directly from the checkout without an agent.
+
+You can paste this into any agent with terminal access after sharing the repository URL:
+
+> Install `https://github.com/YAF61/reelforge` as a local Agent Skill for your environment. Set up Python 3.11, FFmpeg and `requirements-speaker.txt`; run `scripts/install_skill.py --agent` with your agent name (`codex`, `claude` or `antigravity`). Read `SKILL.md`, run `reelforge_core/scripts/check_setup.py`, and show me the installed path. If your agent does not discover Agent Skills, read `SKILL.md` from the checkout and run `reelforge.py` directly. Do not render my footage until I select clips and explicitly approve.
 
 ## Use
 
@@ -38,7 +42,7 @@ On Windows, use `py -3.11 -m venv .venv` and `.venv\Scripts\python` in the next 
 .venv/bin/python reelforge.py render interview.mp4 --work work/interview --select 1,2 --approve --frame-plan work/interview/clips.json --out shorts/interview --sidecars
 ```
 
-In Codex, ask: **“Use ReelForge to analyze this interview and show numbered clip suggestions. Wait for my selection and approval before rendering.”** Review the transcript, time boundaries and preview frames. `--plan-only` creates `work/interview/clips.json` and `work/interview/previews/` without rendering. Edit its `frame_plan` crop positions (`focus_x` from 0 to 1; `kind` is `crop` or `fit`) if needed. Final rendering requires your explicit selection and `--approve`.
+In your agent, ask: **“Use ReelForge to analyze this interview and show numbered clip suggestions. Wait for my selection and approval before rendering.”** Review the transcript, time boundaries and preview frames. `--plan-only` creates `work/interview/clips.json` and `work/interview/previews/` without rendering. Edit its `frame_plan` crop positions (`focus_x` from 0 to 1; `kind` is `crop` or `fit`) if needed. Final rendering requires your explicit selection and `--approve`.
 
 Use `--caption-size 48` for smaller text, `--font path/to/font.ttf` for a local font, `--logo path/to/logo.png` for your own mark, or `--config config.example.json` for style settings. `--language auto` enables language detection. `--device mps` is available for experimental Apple Metal transcription; automatic selection uses CUDA when available and otherwise CPU.
 

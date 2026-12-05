@@ -1,10 +1,14 @@
 # ReelForge
 
-ReelForge, röportaj ve podcast görüntülerinden dikey kısa videolar hazırlayan açık kaynaklı, yerel bir Codex Skill'dir. MP4/MOV dosyalarını analiz eder, Türkçe soru-cevap adaylarını numaralandırır ve yalnızca kullanıcı seçimi ile onayından sonra dikey MP4 üretir. Yerel ses kümelendirmesi ile yüz/ağız hareketine dayalı kadraj deneyseldir; belirsiz durumda geniş kadraja geçer.
+ReelForge, röportaj ve podcast görüntülerinden dikey kısa videolar hazırlayan açık kaynaklı, yerel bir Agent Skill'dir. Codex, Claude Code ve Google Antigravity ile kullanılabilir; betikler doğrudan terminalden de çalışır. MP4/MOV dosyalarını analiz eder, Türkçe soru-cevap adaylarını numaralandırır ve yalnızca kullanıcı seçimi ile onayından sonra dikey MP4 üretir. Yerel ses kümelendirmesi ile yüz/ağız hareketine dayalı kadraj deneyseldir; belirsiz durumda geniş kadraja geçer.
 
 Transkripsiyon ve video işleme kodundaki MIT kaynak atıfları [LICENSE](LICENSE) ile [THIRD_PARTY.md](THIRD_PARTY.md) dosyalarında yer alır.
 
-Kurulum: macOS için `brew install ffmpeg`, Windows için `winget install ffmpeg`; Python 3.11 ortamında `pip install -r requirements-speaker.txt`. Skill'i Codex Desktop'ın güncel kişisel Skill dizinine (`~/.agents/skills/reelforge`) bağlamak için `python scripts/install_skill.py` çalıştırın. Sonra uygulamanın kenar çubuğunda **Skills → ReelForge** bölümüne bakın; görünmezse Codex'i yeniden açın.
+Kurulum: macOS için `brew install ffmpeg`, Windows için `winget install ffmpeg`; Python 3.11 ortamında `pip install -r requirements-speaker.txt`. `python scripts/install_skill.py` komutu Skill'i Codex (`~/.agents/skills/reelforge`), Claude Code (`~/.claude/skills/reelforge`) ve Antigravity (`~/.gemini/config/skills/reelforge`) kişisel dizinlerine kurar. Yalnızca biri için `--agent codex`, `--agent claude` veya `--agent antigravity` kullanın. Oturumda görünmezse ajanı yeniden başlatın.
+
+Herhangi bir terminal erişimli ajana depo bağlantısıyla birlikte şu istemi verebilirsiniz:
+
+> `https://github.com/YAF61/reelforge` deposunu indir; Python 3.11, FFmpeg ve `requirements-speaker.txt` bağımlılıklarını kur. Kullandığın ajan için `scripts/install_skill.py --agent codex|claude|antigravity` komutunu uygun tek değerle çalıştır. `SKILL.md` dosyasını oku, `reelforge_core/scripts/check_setup.py` ile kurulumu doğrula ve kurulum yolunu göster. Skill otomatik algılanmazsa `SKILL.md` dosyasını okuyup `reelforge.py` komutlarını doğrudan kullan. Ben klipleri seçip açıkça onaylayana kadar video üretme.
 
 ```sh
 python reelforge.py analyze roportaj.mp4 --work work/roportaj

@@ -16,8 +16,8 @@ class SidecarTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "clip-01.mp4"
             export(words, [(0.5, 2.2)], target, size=48)
-            srt = target.with_suffix(".srt").read_text()
-            ass = target.with_suffix(".ass").read_text()
+            srt = target.with_suffix(".srt").read_text(encoding="utf-8")
+            ass = target.with_suffix(".ass").read_text(encoding="utf-8")
             self.assertIn("Öğrenciler çalışıyor.", srt)
             self.assertIn("Poppins,48", ass)
             self.assertIn(r"\k40", ass)
@@ -28,7 +28,7 @@ class SidecarTests(unittest.TestCase):
             target = Path(temp) / "clip-01.mp4"
             export(words, [(0, 1)], target, size=48, font_name="Menlo",
                    outline=3, animation="none")
-            ass = target.with_suffix(".ass").read_text()
+            ass = target.with_suffix(".ass").read_text(encoding="utf-8")
             self.assertIn("Style: ReelForge,Menlo,48,&H00FFFFFF,&H00FFFFFF", ass)
             self.assertIn(",0,0,1,3,1,2,", ass)
 

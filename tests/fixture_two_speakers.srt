@@ -1,0 +1,7 @@
+1
+00:00:00,100 --> 00:00:06,500
+Why did you begin this project?
+
+2
+00:00:06,700 --> 00:00:12,000
+We wanted to understand how students learn from their mistakes.

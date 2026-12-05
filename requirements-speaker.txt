@@ -1,0 +1,4 @@
+-r requirements.txt
+resemblyzer>=0.1.4,<1
+scikit-learn>=1.5,<2
+setuptools<81

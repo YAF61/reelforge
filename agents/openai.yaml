@@ -1,0 +1,4 @@
+interface:
+  display_name: "ReelForge"
+  short_description: "Turn interviews into captioned short videos"
+  default_prompt: "Use ReelForge to analyze my interview and show numbered clip suggestions. Wait for my selection and approval before rendering."

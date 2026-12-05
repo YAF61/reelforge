@@ -1,0 +1,7 @@
+1
+00:00:00,100 --> 00:00:02,000
+Neden beklediniz?
+
+2
+00:00:07,000 --> 00:00:14,000
+Çünkü cevabı düşünmek için biraz zamana ihtiyaç duydum.

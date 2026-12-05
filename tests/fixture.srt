@@ -1,0 +1,15 @@
+1
+00:00:00,500 --> 00:00:03,500
+Bugün neden bu projeyi başlattınız?
+
+2
+00:00:03,700 --> 00:00:12,500
+Çünkü öğrencilerin tekrar yaparken hangi konularda zorlandığını görmek istedik. Bu nedenle açık ve basit bir çalışma akışı kurduk.
+
+3
+00:00:12,700 --> 00:00:16,000
+Peki ilk sonuçları nasıl değerlendirdiniz?
+
+4
+00:00:16,200 --> 00:00:25,000
+İlk sonuçları küçük bir grupla inceledik. Geri bildirimler doğrultusunda tasarımı daha anlaşılır hale getirdik.

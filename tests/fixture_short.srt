@@ -1,0 +1,7 @@
+1
+00:00:00,200 --> 00:00:02,000
+Neden bunu yaptınız?
+
+2
+00:00:02,100 --> 00:00:06,000
+Çünkü daha iyi bir deneyim sunmak istedik.

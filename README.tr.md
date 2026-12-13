@@ -1,8 +1,28 @@
 # ReelForge
 
+[![Linux, macOS ve Windows testleri](https://github.com/YAF61/reelforge/actions/workflows/test.yml/badge.svg)](https://github.com/YAF61/reelforge/actions/workflows/test.yml)
+
 ReelForge, röportaj ve podcast görüntülerinden dikey kısa videolar hazırlayan açık kaynaklı, yerel bir Agent Skill'dir. Codex, Claude Code ve Google Antigravity ile kullanılabilir; betikler doğrudan terminalden de çalışır. MP4/MOV dosyalarını analiz eder, Türkçe soru-cevap adaylarını numaralandırır ve yalnızca kullanıcı seçimi ile onayından sonra dikey MP4 üretir. Yerel ses kümelendirmesi ile yüz/ağız hareketine dayalı kadraj deneyseldir; belirsiz durumda geniş kadraja geçer.
 
 Transkripsiyon ve video işleme kodundaki MIT kaynak atıfları [LICENSE](LICENSE) ile [THIRD_PARTY.md](THIRD_PARTY.md) dosyalarında yer alır.
+
+## Var olan altyazıyla hızlı deneme
+
+Elinizde bir MP4/MOV video ve ona ait SRT/VTT altyazı varsa konuşma modelini indirmeden temel akışı deneyebilirsiniz. FFmpeg ve Python 3.11 kurduktan sonra depo dizininde:
+
+```sh
+python -m pip install "pillow>=10,<14"
+python reelforge.py analyze roportaj.mp4 --subtitles roportaj.srt --no-diarization --work work/roportaj
+python reelforge.py render roportaj.mp4 --work work/roportaj --select 1 --plan-only
+```
+
+`work/roportaj/analysis.json` dosyasındaki önerileri ve `work/roportaj/previews/` içindeki kadrajı inceleyin. `1` yerine uygun öneri numarasını kullanın. Transkript veya kadraj hatalıysa önce düzeltin. Seçtiğiniz klibi açıkça onayladıktan sonra:
+
+```sh
+python reelforge.py render roportaj.mp4 --work work/roportaj --select 1 --approve --frame-plan work/roportaj/clips.json --out shorts/roportaj
+```
+
+Bu yol transkripsiyonu ve ses kümelendirmesini atlar. Yüz takibi isteğe bağlıdır; etkinleştirmek için `opencv-python-headless` kurun. Altyazısı olmayan video için aşağıdaki tam kurulumu kullanın.
 
 Kurulum: macOS için `brew install ffmpeg`, Windows için `winget install ffmpeg`; Python 3.11 ortamında `pip install -r requirements-speaker.txt`. `python scripts/install_skill.py` komutu Skill'i Codex (`~/.agents/skills/reelforge`), Claude Code (`~/.claude/skills/reelforge`) ve Antigravity (`~/.gemini/config/skills/reelforge`) kişisel dizinlerine kurar. Yalnızca biri için `--agent codex`, `--agent claude` veya `--agent antigravity` kullanın. Oturumda görünmezse ajanı yeniden başlatın.
 

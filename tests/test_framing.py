@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from framing import plan
+from framing import _observations, plan
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reelforge_core/scripts"))
@@ -9,6 +9,13 @@ from make_shorts import frame_change_points
 
 
 class FramingTests(unittest.TestCase):
+    def test_missing_opencv_uses_safe_fit(self):
+        with patch.dict(sys.modules, {"cv2": None, "numpy": None}):
+            self.assertEqual(_observations("unused.mp4", 0, 4), ([], None, [], 0))
+            result = plan("unused.mp4", [{"start": 0, "end": 4}],
+                          {"windows": []}, 0, 4)
+        self.assertEqual(result[0]["kind"], "fit")
+
     def test_long_steady_crop_changes_at_sentence_boundary(self):
         rows = [{"start": t, "end": t + 5, "kind": "crop", "focus_x": .3,
                  "speaker": 0} for t in (0, 5, 10, 15, 20, 25)]

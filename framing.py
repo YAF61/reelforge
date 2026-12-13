@@ -4,8 +4,11 @@ from statistics import median
 
 
 def _observations(video, start, end):
-    import cv2
-    import numpy as np
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return [], None, [], 0
     cap = cv2.VideoCapture(str(video))
     cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
     samples = []

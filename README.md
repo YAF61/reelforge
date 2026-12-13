@@ -1,10 +1,30 @@
 # ReelForge
 
+[![Tests on Linux, macOS and Windows](https://github.com/YAF61/reelforge/actions/workflows/test.yml/badge.svg)](https://github.com/YAF61/reelforge/actions/workflows/test.yml)
+
 **Turn conversations into captivating short-form videos.**
 
 ReelForge is a local, open-source Agent Skill and AI-assisted video editing tool for Codex, Claude Code and Google Antigravity. It turns interview and podcast footage into vertical shorts: transcribes speech, proposes question-and-answer clips, prepares a conservative speaker-aware crop, and renders only the clips you select and approve. Turkish interviews are the default; other languages can be selected.
 
 [Türkçe README](README.tr.md) · [Agent Skill](SKILL.md) · [Changelog](CHANGELOG.md)
+
+## Try it with an existing transcript
+
+If you already have an MP4/MOV and matching SRT/VTT subtitles, you can try the core workflow without downloading a speech model. Install FFmpeg and Python 3.11, then run from this repository:
+
+```sh
+python -m pip install "pillow>=10,<14"
+python reelforge.py analyze interview.mp4 --subtitles interview.srt --no-diarization --work work/interview
+python reelforge.py render interview.mp4 --work work/interview --select 1 --plan-only
+```
+
+Read `work/interview/analysis.json` and inspect the preview in `work/interview/previews/`. Replace `1` with a proposed clip number. If the transcript or crop needs correction, make it before the final render. After explicitly approving the selected clip, run:
+
+```sh
+python reelforge.py render interview.mp4 --work work/interview --select 1 --approve --frame-plan work/interview/clips.json --out shorts/interview
+```
+
+This route skips transcription and voice clustering. Face framing is optional; install `opencv-python-headless` to enable it. For video without subtitles, use the full installation below.
 
 ## Features
 
